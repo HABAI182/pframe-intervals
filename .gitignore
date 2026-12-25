@@ -1,0 +1,9 @@
+﻿__pycache__/
+*.pyc
+*.npz
+*.npy
+*.tar.gz
+*.tar.bin
+*.log
+workspace/logs/
+source_chanO/
