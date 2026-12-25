@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Outward-rounded interval certificates for the p-frame energy on full open intervals"
+message: "If you use these verifiers or the accompanying paper, please cite it as below."
+type: software
+authors:
+  - family-names: "He"
+    given-names: "Bailian"
+    affiliation: "Zhejiang University"
+    email: "hebailian@zju.edu.cn"
+    orcid: "https://orcid.org/0009-0001-2804-6161"
+repository-code: "https://github.com/HABAI182/pframe-intervals"
+url: "https://github.com/HABAI182/pframe-intervals"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: MIT
+doi: "10.5281/zenodo.25629019"
+keywords:
+  - "p-frame energy"
+  - "interval arithmetic"
+  - "three-point bounds"
+  - "semidefinite programming"
+  - "optimal measures"
