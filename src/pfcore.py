@@ -5,7 +5,8 @@ Notation (a = left end of the open p-interval, p = a+1+y, -1<y<1, q = p-a = 1+y,
 A p-cell is y = yc + rho*z, -1<=z<=1.  A TM is  sum_l c[l] z^l + e  with interval coefficients c[l] and |e|<=rad (float upper bounds).
 Everything in this file that enters the proof is a Fraction, an element of Q(sqrt 3) (class QS), or an mpmath.iv interval.
 """
-import itertools, math
+import itertools, math, sys
+if not __debug__ or sys.flags.optimize: raise SystemExit('python -O removes the assertions of this verifier: refusing to run')
 from fractions import Fraction as Fr
 from functools import lru_cache
 import numpy as np
@@ -157,7 +158,9 @@ def tmcat(L, axis): return TM([np.concatenate([x.c[l] for x in L], axis) for l i
 def tmstack(L): return TM([np.array([x.c[l][()] if x.c[l].shape == () else x.c[l] for x in L], object) for l in range(TM.D + 1)], np.array([x.e for x in L], float))
 
 def tm_solve(M, B):
-    """rigorous solution X of M X = B on the whole cell (existence, uniqueness and enclosure)"""
+    """rigorous solution X of M X = B for EVERY p of the closed cell (existence, uniqueness and enclosure).  Y = approximate inverse (fixed matrix), Xh = explicit polynomial:
+    kappa >= |I - Y M| on the whole cell, kappa < 1  =>  M(p) invertible and |X - Xh| <= |Y (B - M Xh)| / (1 - kappa),  the residual being enclosed over the whole cell with all Taylor remainders.
+    Returns (X, certificate)"""
     C = np.linalg.inv(mid(M.c[0])); CI = Iarr(C); M1 = M.lmul(CI); B1 = B.lmul(CI); n = C.shape[0]; D = TM.D
     m = [mid(x) for x in M1.c]; b = [mid(x) for x in B1.c]; inv0 = np.linalg.inv(m[0]); X = []
     for l in range(D + 1): X.append(inv0 @ (b[l] - sum((m[i] @ X[l - i] for i in range(1, l + 1)), np.zeros_like(b[l]))))
@@ -170,8 +173,9 @@ def tm_solve(M, B):
     for _ in range(60): v = Jm @ v + 1e-3 * v.max(); v = v / v.max()          # weights of the norm |x| = max |x_i|/v_i (any positive v is valid)
     nrm = float(((Jm @ v) / v).max() * INFL)
     if not nrm < 0.9: raise ArithmeticError('cell too wide for the linear solve: %g' % nrm)
-    err = v[:, None] * (R.mag() / v[:, None]).max(0) / (1 - nrm) * INFL       # |X - Xh| <= (1-|J|)^-1 |R| in that norm
-    return TM(Xh.c, err), nrm
+    Rm = R.mag(); err = v[:, None] * (Rm / v[:, None]).max(0) / (1 - nrm) * INFL       # |X - Xh| <= (1-|J|)^-1 |R| in that norm
+    assert np.isfinite(err).all() and (v > 0).all() and err.shape == Rm.shape and (err >= Rm).all()
+    return TM(Xh.c, err), dict(kappa=nrm, residual=float(Rm.max()), error=float(err.max()))
 def tm_recip(f):
     """1/f for a scalar TM"""
     m = [float(x[()].mid) for x in f.c]; g = [1 / m[0]]
@@ -306,9 +310,22 @@ class Cell:
         l = fup(L); base = fup(ta) * sum(abs(float(x)) for x in P) * INFL; i0 = J + 1 - m; term = l ** i0 / math.factorial(i0); ratio = l / (i0 + 1) * (i0 / 2 + 5) / (i0 / 2 + 4)
         assert ratio < .9; tail = base * term * (J / 2 + 6) / (1 - ratio) * INFL * (m + 1)
         return f, tail
+    def fall_sup(s, m):
+        """bounds over s in [a,a+2] of |d^i/ds^i s(s-1)..(s-m+1)|, i = 0..m"""
+        P = [abs(float(x)) for x in s.fall(m)]; return [sum(P[j] * math.perm(j, i) for j in range(i, len(P))) * INFL for i in range(m + 1)]
+    def integral_remainder(s, t, m):
+        """second, independent bound of the Taylor remainder in p of d^m/dt^m G_p(t) on the closed cell, 0<t<=1:  G_p(t) = -L^2 int t^(l0 a + l1 (a+2) + l2 p) over the simplex, L = log t, gives with n = D+3
+        |remainder| <= rho^(D+1)/n! * sum_i C(n,i) sup|d^i/ds^i (s)_m| |L|^(n-i) t^(a-m)      (no division by q or r)"""
+        n = TM.D + 3; L = fup(ilog(t)); assert float(t.b.mid) <= 1; return float(s.rho) ** (n - 2) / math.factorial(n) * sum(math.comb(n, i) * x * L ** (n - i) for i, x in enumerate(s.fall_sup(m))) * fup(t ** (s.a - m)) * INFL ** 3
+    def integral_remainder_sup(s, m):
+        """the same bound, uniform in 0<t<=1 (m < a), from sup t^c |log t|^k = (k/(e c))^k"""
+        n = TM.D + 3; assert m < s.a; return float(s.rho) ** (n - 2) / math.factorial(n) * sum(math.comb(n, i) * x * ((n - i) / (2.718281828 * (s.a - m))) ** (n - i) for i, x in enumerate(s.fall_sup(m))) * INFL ** 3
+    def rem(s, f, tail, t, m):
+        """remainder used everywhere: series tail + the LARGER of the two bounds of the part of degree > D in z (valid as soon as one of the two derivations is right)"""
+        return (max(float((s.over * mag(f)).sum()) * INFL, s.integral_remainder(t, m)) + tail) * INFL
     def G(s, t, m=0):
         """TM (scalar) of d^m/dt^m G_p(t), t>0 interval"""
-        f, tail = s.f_coefs(t, m); f = np.array(f, object); c = s.W.dot(f); return TM([_box(x) for x in c], np.asarray((float((s.over * mag(f)).sum()) + tail) * INFL))
+        f, tail = s.f_coefs(t, m); f = np.array(f, object); c = s.W.dot(f); return TM([_box(x) for x in c], np.asarray(s.rem(f, tail, t, m)))
 
 @lru_cache(None)
 def bern_matrix(D):
@@ -319,7 +336,11 @@ def bern_matrix(D):
         for _ in range(j): P = pmul(P, [Fr(1), Fr(1)])
         for _ in range(D - j): P = pmul(P, [Fr(1), Fr(-1)])
         for i in range(D + 1): M[j][i] = P[i] / math.comb(D, i)
-    return M
+    # exact check of the conversion as a polynomial identity (D+1 points) and of |M| <= 1
+    for i in range(D + 1):
+        for h in range(D + 1):
+            u = Fr(h, D) if D else Fr(0); assert sum((M[j][i] * math.comb(D, j) * u ** j * (1 - u) ** (D - j) for j in range(D + 1)), Fr(0)) == (2 * u - 1) ** i
+    assert all(abs(x) <= 1 for r in M for x in r); return M
 def tm_bernstein(X):
     """list over j of (lo,hi)-interval arrays: X(p) = sum_j B_j(p) X_j(p), X_j(p) in the returned interval for every p"""
     D = len(X.c) - 1; M = bern_matrix(D); out = []; pm = iv.mpf([-1, 1])
@@ -364,3 +385,25 @@ def r3_config():
     for i in range(n):
         for j in range(n): d = dot(X[i], X[j]); IP[i, j] = d / n1 if max(i, j) < 6 else (d / 3 if min(i, j) >= 6 else d * cr)
     return IP, [6, 10]
+
+def e6_config():
+    """E8 model: r, r2 = two roots with product -1; E6 = 36 root lines orthogonal to both, E6* = 27 lines = projections of the roots v with v.r=1, v.r2=0; inner products exact in Q(sqrt 6)"""
+    V = []
+    for i in range(8):
+        for j in range(i + 1, 8):
+            for a in (2, -2):
+                for b in (2, -2): v = [0] * 8; v[i], v[j] = a, b; V.append(tuple(v))
+    V += [s for s in itertools.product((1, -1), repeat=8) if math.prod(s) == 1]      # E8 roots times 2
+    dot = lambda x, y: sum(a * b for a, b in zip(x, y)); r = V[0]; r2 = next(v for v in V if dot(v, r) == -4); L = [[], []]
+    for v in V:
+        d, e = dot(v, r), dot(v, r2)
+        if d == 0 and e == 0 and tuple(-x for x in v) not in L[0]: L[0].append(v)
+        if d == 4 and e == 0: w = tuple(3 * x - 2 * y - z for x, y, z in zip(v, r, r2)); assert tuple(-x for x in w) not in L[1]; L[1].append(w)     # 6*(v-(2r+r2)/3), norm 36*4/3=48
+    assert [len(x) for x in L] == [36, 27] and all(dot(v, v) == 8 and dot(v, r) == dot(v, r2) == 0 for v in L[0]) and all(dot(v, v) == 48 and dot(v, r) == dot(v, r2) == 0 for v in L[1])
+    X = L[0] + L[1]; nr = [8] * 36 + [48] * 27; n = len(X); IP = np.empty((n, n), object); memo = {}
+    for i in range(n):
+        for j in range(n):
+            d = dot(X[i], X[j]); k = (d, nr[i], nr[j])
+            if k not in memo: memo[k] = QS(Fr(d, nr[i])) if nr[i] == nr[j] else QS(0, Fr(d, 48))        # sqrt(8*48) = 8 sqrt 6;  d/(8 sqrt 6) = d sqrt6/48
+            IP[i, j] = memo[k]
+    return IP, [36, 27]

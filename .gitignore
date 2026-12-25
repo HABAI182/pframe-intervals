@@ -7,3 +7,14 @@
 *.log
 workspace/logs/
 source_chanO/
+
+*.pdb
+bb_test.exe
+workspace/*_bb/
+workspace/*_cells/
+workspace/negctl_tmp_*/
+workspace/quota_status.json
+workspace/metrics.jsonl
+scratch/
+source_chanR/
+

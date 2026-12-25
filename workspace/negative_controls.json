@@ -1,7 +1,16 @@
 {
  "E7": {
   "verified_run": true,
+  "damaged_total": 279,
+  "damaged_rejected": 279,
+  "undamaged_total": 3,
+  "undamaged_accepted": 3,
+  "engine_sha256_matches": true,
   "taylor_model_controls": {
+   "cell 0: contact triple [0.0, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.61e-10"
+   },
    "cell 0: E*(p) + 1e-10: energy identity": {
     "rejected": true,
     "reason": "enclosure width 1.1e-20"
@@ -50,9 +59,425 @@
     "rejected": true,
     "reason": "enclosure width 1.1e-20"
    },
-   "cell 0: contact triple [0.5, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
+   "cell 1: contact triple [0.3333, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
     "rejected": true,
-    "reason": "residual 1.02e-09"
+    "reason": "residual 7.76e-12"
+   },
+   "cell 1: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.0e-20"
+   },
+   "cell 1: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 1: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.0e-20"
+   },
+   "cell 1: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.03e-12"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.03e-12"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.0e-20"
+   },
+   "cell 1: one diagonal entry of block 5 lowered by 2.95e-04 (smallest eigenvalue becomes -2.5e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -6.1e-05"
+   },
+   "cell 1: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.49e-04"
+   },
+   "cell 1: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.94e-09"
+   },
+   "cell 1: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.94e-09"
+   },
+   "cell 1: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 1.0e-20"
+   },
+   "cell 2: contact triple [0.3333, 0.3333, 0.3333, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.61e-10"
+   },
+   "cell 2: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.9e-21"
+   },
+   "cell 2: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 2: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.9e-21"
+   },
+   "cell 2: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.03e-12"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.03e-12"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.9e-21"
+   },
+   "cell 2: one diagonal entry of block 5 lowered by 2.94e-04 (smallest eigenvalue becomes -2.4e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -5.4e-05"
+   },
+   "cell 2: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.48e-04"
+   },
+   "cell 2: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.01e-09"
+   },
+   "cell 2: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.01e-09"
+   },
+   "cell 2: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 9.9e-21"
+   },
+   "cell 3: contact triple [0.5, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 6.36e-10"
+   },
+   "cell 3: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.0e-21"
+   },
+   "cell 3: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 3: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.0e-21"
+   },
+   "cell 3: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.02e-12"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.02e-12"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 9.0e-21"
+   },
+   "cell 3: one diagonal entry of block 5 lowered by 2.94e-04 (smallest eigenvalue becomes -2.4e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -4.1e-05"
+   },
+   "cell 3: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.45e-04"
+   },
+   "cell 3: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.08e-09"
+   },
+   "cell 3: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.08e-09"
+   },
+   "cell 3: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 9.0e-21"
+   },
+   "cell 4: contact triple [0.5, 0.5, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.21e-10"
+   },
+   "cell 4: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 8.2e-21"
+   },
+   "cell 4: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 4: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 8.2e-21"
+   },
+   "cell 4: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.02e-12"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.02e-12"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 8.2e-21"
+   },
+   "cell 4: one diagonal entry of block 5 lowered by 2.95e-04 (smallest eigenvalue becomes -2.4e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -3.0e-05"
+   },
+   "cell 4: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.44e-04"
+   },
+   "cell 4: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.15e-09"
+   },
+   "cell 4: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.15e-09"
+   },
+   "cell 4: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 8.2e-21"
+   },
+   "cell 5: contact triple [0.5, 0.5, 0.5, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.72e-11"
+   },
+   "cell 5: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 7.4e-21"
+   },
+   "cell 5: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 5: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 7.4e-21"
+   },
+   "cell 5: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 7.4e-21"
+   },
+   "cell 5: one diagonal entry of block 5 lowered by 2.98e-04 (smallest eigenvalue becomes -2.5e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -2.2e-05"
+   },
+   "cell 5: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.42e-04"
+   },
+   "cell 5: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.21e-09"
+   },
+   "cell 5: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.21e-09"
+   },
+   "cell 5: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 7.4e-21"
+   },
+   "cell 6: contact triple [0.5774, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 4.84e-10"
+   },
+   "cell 6: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.7e-21"
+   },
+   "cell 6: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 6: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.7e-21"
+   },
+   "cell 6: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.7e-21"
+   },
+   "cell 6: one diagonal entry of block 5 lowered by 3.04e-04 (smallest eigenvalue becomes -2.6e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -1.7e-05"
+   },
+   "cell 6: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.41e-04"
+   },
+   "cell 6: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.28e-09"
+   },
+   "cell 6: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.28e-09"
+   },
+   "cell 6: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 6.7e-21"
+   },
+   "cell 7: contact triple [0.5774, 0.3333, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.70e-10"
+   },
+   "cell 7: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 7: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 7: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 7: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 7: one diagonal entry of block 5 lowered by 3.14e-04 (smallest eigenvalue becomes -3.0e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -3.2e-01"
+   },
+   "cell 7: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.40e-04"
+   },
+   "cell 7: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.34e-09"
+   },
+   "cell 7: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.34e-09"
+   },
+   "cell 7: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 8: contact triple [0.5774, 0.5, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 5.47e-11"
+   },
+   "cell 8: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 8: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 8: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 8: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 8: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 8: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.01e-12"
+   },
+   "cell 8: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 8: one diagonal entry of block 5 lowered by 3.27e-04 (smallest eigenvalue becomes -3.5e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -2.2e-05"
+   },
+   "cell 8: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.37e-04"
+   },
+   "cell 8: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.40e-09"
+   },
+   "cell 8: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.40e-09"
+   },
+   "cell 8: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 9: contact triple [0.5774, 0.5774, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.27e-10"
    },
    "cell 9: E*(p) + 1e-10: energy identity": {
     "rejected": true,
@@ -102,9 +527,373 @@
     "rejected": true,
     "reason": "enclosure width 4.9e-21"
    },
-   "cell 9: contact triple [0.5774, 0.3333, 0.0, 1] omitted from the projection: contact equalities": {
+   "cell 10: contact triple [0.5774, 0.5774, 0.3333, -1] omitted from the projection: contact equalities": {
     "rejected": true,
-    "reason": "residual 3.74e-10"
+    "reason": "residual 1.38e-09"
+   },
+   "cell 10: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 10: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 10: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 10: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 10: one diagonal entry of block 5 lowered by 3.18e-04 (smallest eigenvalue becomes -2.6e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -2.8e-04"
+   },
+   "cell 10: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.32e-04"
+   },
+   "cell 10: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.52e-09"
+   },
+   "cell 10: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.52e-09"
+   },
+   "cell 10: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 11: contact triple [0.5774, 0.5774, 0.3333, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.94e-10"
+   },
+   "cell 11: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.1e-21"
+   },
+   "cell 11: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 11: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.1e-21"
+   },
+   "cell 11: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.1e-21"
+   },
+   "cell 11: one diagonal entry of block 5 lowered by 3.02e-04 (smallest eigenvalue becomes -2.5e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -2.1e-04"
+   },
+   "cell 11: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.30e-04"
+   },
+   "cell 11: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.57e-09"
+   },
+   "cell 11: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.57e-09"
+   },
+   "cell 11: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 4.1e-21"
+   },
+   "cell 12: contact triple [0.5774, 0.5774, 0.5, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 8.70e-11"
+   },
+   "cell 12: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.7e-21"
+   },
+   "cell 12: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 12: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.7e-21"
+   },
+   "cell 12: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.7e-21"
+   },
+   "cell 12: one diagonal entry of block 5 lowered by 2.94e-04 (smallest eigenvalue becomes -2.5e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -1.9e-04"
+   },
+   "cell 12: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.30e-04"
+   },
+   "cell 12: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.63e-09"
+   },
+   "cell 12: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.63e-09"
+   },
+   "cell 12: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 3.7e-21"
+   },
+   "cell 13: contact triple [1.0, 0.0, 0.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.48e-09"
+   },
+   "cell 13: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.2e-21"
+   },
+   "cell 13: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 13: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.2e-21"
+   },
+   "cell 13: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 3.2e-21"
+   },
+   "cell 13: one diagonal entry of block 5 lowered by 2.93e-04 (smallest eigenvalue becomes -2.6e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -2.1e-04"
+   },
+   "cell 13: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.30e-04"
+   },
+   "cell 13: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.68e-09"
+   },
+   "cell 13: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.68e-09"
+   },
+   "cell 13: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 3.2e-21"
+   },
+   "cell 14: contact triple [1.0, 0.3333, 0.3333, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.89e-09"
+   },
+   "cell 14: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.8e-21"
+   },
+   "cell 14: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 14: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.8e-21"
+   },
+   "cell 14: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.8e-21"
+   },
+   "cell 14: one diagonal entry of block 5 lowered by 2.98e-04 (smallest eigenvalue becomes -3.1e-05): interval positivity": {
+    "rejected": true,
+    "reason": "block 5 pivot -3.1e-04"
+   },
+   "cell 14: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.30e-04"
+   },
+   "cell 14: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.73e-09"
+   },
+   "cell 14: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.73e-09"
+   },
+   "cell 14: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 2.8e-21"
+   },
+   "cell 15: contact triple [1.0, 0.5, 0.5, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.39e-10"
+   },
+   "cell 15: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.3e-21"
+   },
+   "cell 15: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 15: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.3e-21"
+   },
+   "cell 15: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 15: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 15: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 15: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 2.3e-21"
+   },
+   "cell 15: one diagonal entry of block 6 lowered by 2.51e-04 (smallest eigenvalue becomes -1.1e-04): interval positivity": {
+    "rejected": true,
+    "reason": "block 6 pivot -1.2e-04"
+   },
+   "cell 15: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.23e-04"
+   },
+   "cell 15: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.78e-09"
+   },
+   "cell 15: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.78e-09"
+   },
+   "cell 15: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 2.3e-21"
+   },
+   "cell 16: contact triple [1.0, 0.5774, 0.5774, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.83e-09"
+   },
+   "cell 16: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.9e-21"
+   },
+   "cell 16: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 16: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.9e-21"
+   },
+   "cell 16: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 16: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 16: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 16: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 1.9e-21"
+   },
+   "cell 16: one diagonal entry of block 6 lowered by 2.31e-04 (smallest eigenvalue becomes -1.0e-04): interval positivity": {
+    "rejected": true,
+    "reason": "block 6 pivot -1.1e-04"
+   },
+   "cell 16: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 1.09e-04"
+   },
+   "cell 16: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.80e-09"
+   },
+   "cell 16: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 3.80e-09"
+   },
+   "cell 16: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 1.9e-21"
+   },
+   "cell 17: contact triple [1.0, 1.0, 1.0, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.28e-12"
    },
    "cell 17: E*(p) + 1e-10: energy identity": {
     "rejected": true,
@@ -140,7 +929,7 @@
    },
    "cell 17: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
     "rejected": true,
-    "reason": "shift 4.94e-05"
+    "reason": "shift 4.72e-05"
    },
    "cell 17: one kernel entry + 1e-9 after projection: contact equalities": {
     "rejected": true,
@@ -153,69 +942,65 @@
    "cell 17: orbit weights moved by 1e-10: stationarity": {
     "rejected": true,
     "reason": "enclosure width 1.6e-21"
-   },
-   "cell 17: contact triple [0.5, 0.5, 0.5, -1] omitted from the projection: contact equalities": {
-    "rejected": true,
-    "reason": "residual 7.43e-14"
    }
   },
   "positive": {
    "undamaged cell 0": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 8.6,
+    "reason": "accepted",
+    "seconds": 7.2,
     "valid_run": true
    },
    "undamaged cell 9": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 8.1,
+    "reason": "accepted",
+    "seconds": 6.7,
     "valid_run": true
    },
    "undamaged cell 17": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 8.5,
+    "reason": "accepted",
+    "seconds": 8.0,
     "valid_run": true
    }
   },
   "engine_and_input_controls": {
-   "last cell with the original unrepaired source kernel": {
-    "accepted": false,
-    "rejected": true,
-    "reason": "positive definite=True (smallest eigenvalue about 6.46e-05), contact equalities=True, engine: 208 unresolved boxes",
-    "seconds": 150.9,
-    "valid_run": true
-   },
    "baseline kernel: slope in p of one diagonal entry per block lowered by 0.1, first cell": {
     "accepted": false,
     "rejected": true,
     "reason": "positive definite=False (smallest eigenvalue about -2.65e-02), contact equalities=False, engine: 18 local certificates or contact values failed",
-    "seconds": 160.0,
+    "seconds": 106.2,
     "valid_run": true
    },
    "baseline kernel: slope in p of one diagonal entry per block lowered by 0.1, last cell": {
     "accepted": false,
     "rejected": true,
     "reason": "positive definite=False (smallest eigenvalue about -3.05e-02), contact equalities=False, engine: 21 local certificates or contact values failed",
-    "seconds": 160.4,
+    "seconds": 108.9,
+    "valid_run": true
+   },
+   "last cell with the original unrepaired source kernel": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "positive definite=True (smallest eigenvalue about 6.64e-05), contact equalities=True, engine: 208 unresolved boxes",
+    "seconds": 100.9,
     "valid_run": true
    },
    "engine, cell 0: E*(p)/(qr) + 1e-10": {
     "accepted": false,
     "rejected": true,
     "reason": "29 local certificates or contact values failed",
-    "seconds": 0.5,
+    "seconds": 0.4,
     "valid_run": true
    },
    "engine, cell 0: E*(p)/(qr) + 1e-7": {
     "accepted": false,
     "rejected": true,
     "reason": "29 local certificates or contact values failed",
-    "seconds": 0.5,
+    "seconds": 0.4,
     "valid_run": true
    },
    "engine, cell 0: slope in p of E*(p)/(qr) + 1e-10 per half cell": {
@@ -229,14 +1014,14 @@
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 1.1,
+    "seconds": 0.7,
     "valid_run": true
    },
    "engine, cell 0: entry (0,0) of block 3 - 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 1.0,
+    "seconds": 0.7,
     "valid_run": true
    },
    "engine, cell 9: E*(p)/(qr) + 1e-10": {
@@ -257,21 +1042,21 @@
     "accepted": false,
     "rejected": true,
     "reason": "29 local certificates or contact values failed",
-    "seconds": 0.6,
+    "seconds": 0.5,
     "valid_run": true
    },
    "engine, cell 9: entry (0,0) of block 3 + 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 1.0,
+    "seconds": 0.7,
     "valid_run": true
    },
    "engine, cell 9: entry (0,0) of block 3 - 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 0.9,
+    "seconds": 0.7,
     "valid_run": true
    },
    "engine, cell 17: E*(p)/(qr) + 1e-10": {
@@ -285,7 +1070,7 @@
     "accepted": false,
     "rejected": true,
     "reason": "29 local certificates or contact values failed",
-    "seconds": 0.5,
+    "seconds": 0.4,
     "valid_run": true
    },
    "engine, cell 17: slope in p of E*(p)/(qr) + 1e-10 per half cell": {
@@ -299,154 +1084,205 @@
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 0.9,
+    "seconds": 0.8,
     "valid_run": true
    },
    "engine, cell 17: entry (0,0) of block 3 - 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "18 local certificates or contact values failed",
-    "seconds": 0.9,
+    "seconds": 0.8,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 0 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 0 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
     "seconds": 7.6,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 1 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 1 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 7.7,
+    "seconds": 7.1,
     "valid_run": true
    },
-   "engine, cell 17: contact triple 2 removed from the contact list": {
+   "engine, piece E7, cell 17: contact triple 2 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 9.0,
+    "seconds": 8.4,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 3 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 3 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 8.3,
+    "seconds": 7.5,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 4 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 4 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "52 unresolved boxes",
-    "seconds": 7.7,
+    "seconds": 7.2,
     "valid_run": true
    },
-   "engine, cell 17: contact triple 5 removed from the contact list": {
+   "engine, piece E7, cell 17: contact triple 5 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "78 unresolved boxes",
-    "seconds": 8.0,
+    "seconds": 8.9,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 6 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 6 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "117 unresolved boxes",
-    "seconds": 7.8,
+    "seconds": 8.0,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 7 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 7 removed from the contact list": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "52 unresolved boxes",
+    "seconds": 7.7,
+    "valid_run": true
+   },
+   "engine, piece E7, cell 17: contact triple 8 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "52 unresolved boxes",
     "seconds": 8.9,
     "valid_run": true
    },
-   "engine, cell 17: contact triple 8 removed from the contact list": {
-    "accepted": false,
-    "rejected": true,
-    "reason": "52 unresolved boxes",
-    "seconds": 10.1,
-    "valid_run": true
-   },
-   "engine, cell 0: contact triple 9 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 9 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 9.0,
+    "seconds": 8.0,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 10 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 10 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "52 unresolved boxes",
-    "seconds": 8.9,
+    "seconds": 7.5,
     "valid_run": true
    },
-   "engine, cell 17: contact triple 11 removed from the contact list": {
+   "engine, piece E7, cell 17: contact triple 11 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "78 unresolved boxes",
-    "seconds": 10.2,
+    "seconds": 9.1,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 12 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 12 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "192 unresolved boxes",
-    "seconds": 9.2,
+    "seconds": 7.6,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 13 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 13 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 9.0,
+    "seconds": 7.9,
     "valid_run": true
    },
-   "engine, cell 17: contact triple 14 removed from the contact list": {
+   "engine, piece E7, cell 17: contact triple 14 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "75 unresolved boxes",
-    "seconds": 9.7,
-    "valid_run": true
-   },
-   "engine, cell 0: contact triple 15 removed from the contact list": {
-    "accepted": false,
-    "rejected": true,
-    "reason": "26 unresolved boxes",
-    "seconds": 8.1,
-    "valid_run": true
-   },
-   "engine, cell 9: contact triple 16 removed from the contact list": {
-    "accepted": false,
-    "rejected": true,
-    "reason": "13 unresolved boxes",
-    "seconds": 8.3,
-    "valid_run": true
-   },
-   "engine, cell 17: contact triple 17 removed from the contact list": {
-    "accepted": false,
-    "rejected": true,
-    "reason": "39 unresolved boxes",
     "seconds": 9.3,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 18 removed from the contact list": {
+   "engine, piece E7, cell 0: contact triple 15 removed from the contact list": {
     "accepted": false,
     "rejected": true,
-    "reason": "42 unresolved boxes",
-    "seconds": 8.1,
+    "reason": "26 unresolved boxes",
+    "seconds": 8.4,
     "valid_run": true
    },
-   "engine, cell 9: contact triple 19 removed from the contact list": {
+   "engine, piece E7, cell 9: contact triple 16 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
+    "seconds": 7.8,
+    "valid_run": true
+   },
+   "engine, piece E7, cell 17: contact triple 17 removed from the contact list": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "39 unresolved boxes",
     "seconds": 9.1,
+    "valid_run": true
+   },
+   "engine, piece E7, cell 0: contact triple 18 removed from the contact list": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "42 unresolved boxes",
+    "seconds": 8.0,
+    "valid_run": true
+   },
+   "engine, piece E7, cell 9: contact triple 19 removed from the contact list": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "13 unresolved boxes",
+    "seconds": 8.0,
+    "valid_run": true
+   }
+  },
+  "refusal_controls": {
+   "engine_env": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 3: refused: DAMAGE/PROBE is set in the environment; use --control or --probe",
+    "seconds": null,
+    "valid_run": true
+   },
+   "engine_option": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 3: refused: unknown option --damage",
+    "seconds": null,
+    "valid_run": true
+   },
+   "script_env": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 1: DAMAGE/PROBE is set in the environment: refusing to run the proof",
+    "seconds": null,
+    "valid_run": true
+   },
+   "python_O": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 1: python -O removes the assertions of this verifier: refusing to run",
+    "seconds": null,
+    "valid_run": true
+   },
+   "truncated": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: :\neof\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (43156) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
+    "valid_run": true
+   },
+   "infinite": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: inite\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (24376) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
+    "valid_run": true
+   },
+   "nan": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: inite\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (14940) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
     "valid_run": true
    }
   },
@@ -454,19 +1290,26 @@
    "baseline kernel slope changed by 1e-7 BEFORE the projection (harmless by design: the projection restores all equalities)": {
     "accepted": true,
     "rejected": false,
-    "reason": "positive definite=True (smallest eigenvalue about 1.32e-04), contact equalities=True, engine: verified",
-    "seconds": 165.2,
+    "reason": "positive definite=True (smallest eigenvalue about 1.33e-04), contact equalities=True, engine: accepted",
+    "seconds": 106.9,
     "valid_run": true
    }
   },
-  "damaged_total": 77,
-  "damaged_rejected": 77,
-  "all_undamaged_accepted": true,
+  "seconds": 108.9,
   "all_ok": true
  },
  "R3": {
   "verified_run": true,
+  "damaged_total": 256,
+  "damaged_rejected": 256,
+  "undamaged_total": 3,
+  "undamaged_accepted": 3,
+  "engine_sha256_matches": true,
   "taylor_model_controls": {
+   "cell 0: contact triple [0.3333, 0.1876, 0.1876, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 9.36e-13"
+   },
    "cell 0: E*(p) + 1e-10: energy identity": {
     "rejected": true,
     "reason": "enclosure width 5.9e-21"
@@ -497,7 +1340,7 @@
    },
    "cell 0: one diagonal entry of block 0 lowered by 1.07e-05 (smallest eigenvalue becomes -9.7e-07): interval positivity": {
     "rejected": true,
-    "reason": "block 0 pivot -3.5e-06"
+    "reason": "block 0 pivot -3.4e-06"
    },
    "cell 0: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
     "rejected": true,
@@ -515,9 +1358,373 @@
     "rejected": true,
     "reason": "enclosure width 5.9e-21"
    },
-   "cell 0: contact triple [0.4472, 0.4472, 0.4472, -1] omitted from the projection: contact equalities": {
+   "cell 1: contact triple [0.3333, 0.3333, 0.3333, -1] omitted from the projection: contact equalities": {
     "rejected": true,
-    "reason": "residual 2.10e-13"
+    "reason": "residual 2.12e-13"
+   },
+   "cell 1: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 1: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 1: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 1: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 1: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 1: one diagonal entry of block 0 lowered by 1.07e-05 (smallest eigenvalue becomes -9.2e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -3.3e-06"
+   },
+   "cell 1: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 3.53e-06"
+   },
+   "cell 1: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 1: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 1: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 2: contact triple [0.4472, 0.1876, 0.1876, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.36e-13"
+   },
+   "cell 2: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 2: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 2: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 2: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 2: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 2: one diagonal entry of block 0 lowered by 1.08e-05 (smallest eigenvalue becomes -9.1e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -3.3e-06"
+   },
+   "cell 2: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 3.57e-06"
+   },
+   "cell 2: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 2: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 2: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 3: contact triple [0.4472, 0.4472, 0.4472, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.38e-13"
+   },
+   "cell 3: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 3: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 3: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 3: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 3: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 3: one diagonal entry of block 0 lowered by 1.09e-05 (smallest eigenvalue becomes -9.2e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -3.5e-06"
+   },
+   "cell 3: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 3.66e-06"
+   },
+   "cell 3: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 3: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 3: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 6.0e-21"
+   },
+   "cell 4: contact triple [0.7454, 0.1876, 0.1876, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 4.14e-13"
+   },
+   "cell 4: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.9e-21"
+   },
+   "cell 4: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 4: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.9e-21"
+   },
+   "cell 4: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 4: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.9e-21"
+   },
+   "cell 4: one diagonal entry of block 0 lowered by 1.11e-05 (smallest eigenvalue becomes -9.5e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -3.7e-06"
+   },
+   "cell 4: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 3.78e-06"
+   },
+   "cell 4: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 4: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 4: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.9e-21"
+   },
+   "cell 5: contact triple [0.7454, 0.3333, 0.3333, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.40e-13"
+   },
+   "cell 5: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.8e-21"
+   },
+   "cell 5: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 5: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.8e-21"
+   },
+   "cell 5: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 5: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.8e-21"
+   },
+   "cell 5: one diagonal entry of block 0 lowered by 1.13e-05 (smallest eigenvalue becomes -9.8e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -4.0e-06"
+   },
+   "cell 5: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 3.90e-06"
+   },
+   "cell 5: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 5: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 5: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.8e-21"
+   },
+   "cell 6: contact triple [0.7454, 0.3333, 0.3333, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.54e-13"
+   },
+   "cell 6: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.7e-21"
+   },
+   "cell 6: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 6: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.7e-21"
+   },
+   "cell 6: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 6: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.7e-21"
+   },
+   "cell 6: one diagonal entry of block 0 lowered by 1.15e-05 (smallest eigenvalue becomes -1.0e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -4.3e-06"
+   },
+   "cell 6: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.00e-06"
+   },
+   "cell 6: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 6: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 6: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.7e-21"
+   },
+   "cell 7: contact triple [0.7454, 0.7454, 0.3333, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 7.95e-14"
+   },
+   "cell 7: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.6e-21"
+   },
+   "cell 7: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 7: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.6e-21"
+   },
+   "cell 7: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 7: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.6e-21"
+   },
+   "cell 7: one diagonal entry of block 0 lowered by 1.15e-05 (smallest eigenvalue becomes -1.0e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -4.6e-06"
+   },
+   "cell 7: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.09e-06"
+   },
+   "cell 7: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 7: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 7: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.6e-21"
+   },
+   "cell 8: contact triple [0.7947, 0.3333, 0.1876, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.76e-13"
    },
    "cell 8: E*(p) + 1e-10: energy identity": {
     "rejected": true,
@@ -567,9 +1774,321 @@
     "rejected": true,
     "reason": "enclosure width 5.5e-21"
    },
-   "cell 8: contact triple [0.7454, 0.3333, 0.3333, 1] omitted from the projection: contact equalities": {
+   "cell 9: contact triple [0.7947, 0.3333, 0.1876, 1] omitted from the projection: contact equalities": {
     "rejected": true,
-    "reason": "residual 1.76e-13"
+    "reason": "residual 1.33e-13"
+   },
+   "cell 9: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 9: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 9: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 9: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 9: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 9: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 9: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 9: one diagonal entry of block 0 lowered by 1.15e-05 (smallest eigenvalue becomes -1.1e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -5.1e-06"
+   },
+   "cell 9: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.23e-06"
+   },
+   "cell 9: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 9: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 9: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.4e-21"
+   },
+   "cell 10: contact triple [0.7947, 0.4472, 0.1876, -1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.20e-14"
+   },
+   "cell 10: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.2e-21"
+   },
+   "cell 10: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 10: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.2e-21"
+   },
+   "cell 10: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 10: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.2e-21"
+   },
+   "cell 10: one diagonal entry of block 0 lowered by 1.14e-05 (smallest eigenvalue becomes -1.1e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -5.2e-06"
+   },
+   "cell 10: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.28e-06"
+   },
+   "cell 10: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 10: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 10: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.2e-21"
+   },
+   "cell 11: contact triple [0.7947, 0.4472, 0.1876, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.28e-13"
+   },
+   "cell 11: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.1e-21"
+   },
+   "cell 11: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 11: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.1e-21"
+   },
+   "cell 11: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 11: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 5.1e-21"
+   },
+   "cell 11: one diagonal entry of block 0 lowered by 1.12e-05 (smallest eigenvalue becomes -1.0e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -5.2e-06"
+   },
+   "cell 11: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.31e-06"
+   },
+   "cell 11: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 11: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 11: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 5.1e-21"
+   },
+   "cell 12: contact triple [0.7947, 0.7454, 0.1876, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.83e-14"
+   },
+   "cell 12: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.9e-21"
+   },
+   "cell 12: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 12: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.9e-21"
+   },
+   "cell 12: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 12: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.9e-21"
+   },
+   "cell 12: one diagonal entry of block 0 lowered by 1.10e-05 (smallest eigenvalue becomes -1.0e-06): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -5.1e-06"
+   },
+   "cell 12: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.33e-06"
+   },
+   "cell 12: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 12: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 12: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 4.9e-21"
+   },
+   "cell 13: contact triple [0.7947, 0.7947, 0.3333, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.73e-13"
+   },
+   "cell 13: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.7e-21"
+   },
+   "cell 13: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 13: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.7e-21"
+   },
+   "cell 13: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 13: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.7e-21"
+   },
+   "cell 13: one diagonal entry of block 0 lowered by 1.07e-05 (smallest eigenvalue becomes -9.8e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -4.8e-06"
+   },
+   "cell 13: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.32e-06"
+   },
+   "cell 13: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 13: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 13: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 4.7e-21"
+   },
+   "cell 14: contact triple [0.7947, 0.7947, 0.4472, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 2.61e-13"
+   },
+   "cell 14: E*(p) + 1e-10: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 14: E*(p)/(qr) + 1e-10: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 14: E*(p) + 1e-12: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 14: E*(p)/(qr) + 1e-12: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-10"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-12 per half cell: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.00e-12"
+   },
+   "cell 14: slope in p of E*(p)/(qr) changed by 1e-10 per half cell: energy identity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 14: one diagonal entry of block 0 lowered by 1.03e-05 (smallest eigenvalue becomes -9.3e-07): interval positivity": {
+    "rejected": true,
+    "reason": "block 0 pivot -4.5e-06"
+   },
+   "cell 14: all blocks shifted by -1.01 x smallest eigenvalue: interval positivity": {
+    "rejected": true,
+    "reason": "shift 4.29e-06"
+   },
+   "cell 14: one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 14: slope in p of one kernel entry + 1e-9 after projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 1.61e-08"
+   },
+   "cell 14: orbit weights moved by 1e-10: stationarity": {
+    "rejected": true,
+    "reason": "enclosure width 4.5e-21"
+   },
+   "cell 15: contact triple [0.7947, 0.7947, 0.7454, 1] omitted from the projection: contact equalities": {
+    "rejected": true,
+    "reason": "residual 4.25e-13"
    },
    "cell 15: E*(p) + 1e-10: energy identity": {
     "rejected": true,
@@ -618,32 +2137,28 @@
    "cell 15: orbit weights moved by 1e-10: stationarity": {
     "rejected": true,
     "reason": "enclosure width 4.3e-21"
-   },
-   "cell 15: contact triple [0.4472, 0.4472, 0.4472, -1] omitted from the projection: contact equalities": {
-    "rejected": true,
-    "reason": "residual 2.05e-13"
    }
   },
   "positive": {
    "undamaged cell 0": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 17.6,
+    "reason": "accepted",
+    "seconds": 24.9,
     "valid_run": true
    },
    "undamaged cell 8": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 18.0,
+    "reason": "accepted",
+    "seconds": 23.6,
     "valid_run": true
    },
    "undamaged cell 15": {
     "accepted": true,
     "rejected": false,
-    "reason": "verified",
-    "seconds": 19.2,
+    "reason": "accepted",
+    "seconds": 24.1,
     "valid_run": true
    }
   },
@@ -652,35 +2167,35 @@
     "accepted": false,
     "rejected": true,
     "reason": "positive definite=False (smallest eigenvalue about -3.22e-02), contact equalities=True, engine: 18 local certificates or contact values failed",
-    "seconds": 210.0,
+    "seconds": 205.2,
     "valid_run": true
    },
    "baseline kernel: slope in p of one diagonal entry per block lowered by 0.1, last cell": {
     "accepted": false,
     "rejected": true,
     "reason": "positive definite=False (smallest eigenvalue about -5.33e-02), contact equalities=True, engine: 21 local certificates or contact values failed",
-    "seconds": 204.6,
+    "seconds": 198.2,
     "valid_run": true
    },
    "engine, cell 0: E*(p)/(qr) + 1e-10": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.4,
+    "seconds": 1.2,
     "valid_run": true
    },
    "engine, cell 0: E*(p)/(qr) + 1e-7": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.2,
+    "seconds": 1.1,
     "valid_run": true
    },
    "engine, cell 0: slope in p of E*(p)/(qr) + 1e-10 per half cell": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.3,
+    "seconds": 1.9,
     "valid_run": true
    },
    "engine, cell 0: entry (0,0) of block 3 + 1e-6": {
@@ -694,254 +2209,310 @@
     "accepted": false,
     "rejected": true,
     "reason": "22 local certificates or contact values failed",
-    "seconds": 1.3,
+    "seconds": 1.2,
     "valid_run": true
    },
    "engine, cell 8: E*(p)/(qr) + 1e-10": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.3,
+    "seconds": 1.1,
     "valid_run": true
    },
    "engine, cell 8: E*(p)/(qr) + 1e-7": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.3,
+    "seconds": 1.1,
     "valid_run": true
    },
    "engine, cell 8: slope in p of E*(p)/(qr) + 1e-10 per half cell": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.4,
+    "seconds": 1.8,
     "valid_run": true
    },
    "engine, cell 8: entry (0,0) of block 3 + 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "22 local certificates or contact values failed",
-    "seconds": 1.3,
+    "seconds": 1.2,
     "valid_run": true
    },
    "engine, cell 8: entry (0,0) of block 3 - 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "22 local certificates or contact values failed",
-    "seconds": 1.5,
+    "seconds": 1.3,
     "valid_run": true
    },
    "engine, cell 15: E*(p)/(qr) + 1e-10": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.6,
+    "seconds": 1.1,
     "valid_run": true
    },
    "engine, cell 15: E*(p)/(qr) + 1e-7": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.6,
+    "seconds": 1.2,
     "valid_run": true
    },
    "engine, cell 15: slope in p of E*(p)/(qr) + 1e-10 per half cell": {
     "accepted": false,
     "rejected": true,
     "reason": "24 local certificates or contact values failed",
-    "seconds": 1.5,
+    "seconds": 1.8,
     "valid_run": true
    },
    "engine, cell 15: entry (0,0) of block 3 + 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "22 local certificates or contact values failed",
-    "seconds": 1.4,
+    "seconds": 1.2,
     "valid_run": true
    },
    "engine, cell 15: entry (0,0) of block 3 - 1e-6": {
     "accepted": false,
     "rejected": true,
     "reason": "22 local certificates or contact values failed",
-    "seconds": 1.2,
+    "seconds": 1.3,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 0 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 0 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 19.3,
+    "seconds": 25.0,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 1 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 1 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 18.5,
+    "seconds": 23.9,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 2 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 2 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "27 unresolved boxes",
-    "seconds": 18.1,
+    "seconds": 23.7,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 3 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 3 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 17.3,
+    "seconds": 25.1,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 4 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 4 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 16.2,
+    "seconds": 24.0,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 5 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 5 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 16.7,
+    "seconds": 23.3,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 6 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 6 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 17.0,
+    "seconds": 24.9,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 7 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 7 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 15.8,
+    "seconds": 23.5,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 8 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 8 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 16.1,
+    "seconds": 23.5,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 9 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 9 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 16.6,
+    "seconds": 24.5,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 10 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 10 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 15.9,
+    "seconds": 23.3,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 11 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 11 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 15.9,
+    "seconds": 23.3,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 12 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 12 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "612 unresolved boxes",
-    "seconds": 17.3,
+    "seconds": 23.1,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 13 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 13 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "26 unresolved boxes",
-    "seconds": 16.3,
+    "seconds": 22.8,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 14 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 14 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "390 unresolved boxes",
-    "seconds": 18.3,
+    "seconds": 21.2,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 15 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 15 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "82 unresolved boxes",
-    "seconds": 19.7,
+    "seconds": 24.2,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 16 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 16 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 18.5,
+    "seconds": 23.6,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 17 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 17 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 18.5,
+    "seconds": 23.4,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 18 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 18 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 17.3,
+    "seconds": 23.8,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 19 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 19 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "27 unresolved boxes",
-    "seconds": 15.6,
+    "seconds": 23.1,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 20 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 20 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 15.8,
+    "seconds": 21.8,
     "valid_run": true
    },
-   "engine, cell 0: contact triple 21 removed from the contact list": {
+   "engine, piece R3, cell 0: contact triple 21 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "39 unresolved boxes",
-    "seconds": 16.4,
+    "seconds": 20.9,
     "valid_run": true
    },
-   "engine, cell 8: contact triple 22 removed from the contact list": {
+   "engine, piece R3, cell 8: contact triple 22 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 14.1,
+    "seconds": 19.8,
     "valid_run": true
    },
-   "engine, cell 15: contact triple 23 removed from the contact list": {
+   "engine, piece R3, cell 15: contact triple 23 removed from the contact list": {
     "accepted": false,
     "rejected": true,
     "reason": "13 unresolved boxes",
-    "seconds": 13.3,
+    "seconds": 18.7,
     "valid_run": true
    }
   },
-  "informational": {},
-  "damaged_total": 80,
-  "damaged_rejected": 80,
-  "all_undamaged_accepted": true,
+  "refusal_controls": {
+   "engine_env": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 3: refused: DAMAGE/PROBE is set in the environment; use --control or --probe",
+    "seconds": null,
+    "valid_run": true
+   },
+   "engine_option": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 3: refused: unknown option --damage",
+    "seconds": null,
+    "valid_run": true
+   },
+   "script_env": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 1: DAMAGE/PROBE is set in the environment: refusing to run the proof",
+    "seconds": null,
+    "valid_run": true
+   },
+   "python_O": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 1: python -O removes the assertions of this verifier: refusing to run",
+    "seconds": null,
+    "valid_run": true
+   },
+   "truncated": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: :\neof\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (27812) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
+    "valid_run": true
+   },
+   "infinite": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: inite\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (13572) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
+    "valid_run": true
+   },
+   "nan": {
+    "accepted": false,
+    "rejected": true,
+    "reason": "exit code 101: inite\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (14480) panicked at main.rs:194:186:\na scoped thread panicked",
+    "seconds": null,
+    "valid_run": true
+   }
+  },
+  "informational": {
+   "baseline kernel slope changed by 1e-7 BEFORE the projection (harmless by design: the projection restores all equalities)": {
+    "accepted": true,
+    "rejected": false,
+    "reason": "positive definite=True (smallest eigenvalue about 4.13e-06), contact equalities=True, engine: accepted",
+    "seconds": 188.9,
+    "valid_run": true
+   }
+  },
+  "seconds": 205.2,
   "all_ok": true
  },
- "seconds": 312.6,
  "all_ok": true
 }

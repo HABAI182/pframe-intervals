@@ -11,7 +11,7 @@ def centers(F):
     L = [(Fr(2 * i + 1, 16), Fr(1, 16)) for i in range(8)]; cc = sorted({x for t, _ in F.T for x in t}, key=lambda x: float(I(x).mid)); tag = {}
     for x in cc: tag[x] = len(L); L.append((Fr(float(I(x).mid)), Fr(1, 16)))
     return L, tag
-def common(F, out):
+def common(F, out, file=None):
     L, tag = centers(F); B = F.B; o = ['%d %d %d' % (B.K, B.N, len(L))]
     for k in range(B.K + 1): o.append('%d %d ' % (B.dim[k], len(B.rk[k])) + ' '.join(f2(I(c)) for c in B.rk[k]))
     for c, h in L:
@@ -22,12 +22,12 @@ def common(F, out):
     for t, sig in F.T:
         ex = [int(I(x).a == I(x).b and Fr(float(I(x).mid)) == x.rational()) for x in t]
         o.append('%d %s ' % (sig, F.kind[t, sig]) + ' '.join(str(tag[x]) for x in t) + ' ' + ' '.join(map(str, ex)))
-    open(os.path.join(out, 'common.txt'), 'w').write('\n'.join(o))
+    open(file or os.path.join(out, 'common.txt'), 'w').write('\n'.join(o))
 def gdata(a, yc, rho, D):
     """Bernstein coefficients (index j) of p -> G_p^(m)(t)/m!"""
     TM.D = D; c = Cell(a, yc, rho); M = np.array(bern_matrix(D), object); BW = Iarr(M).dot(c.W); pm = iv.mpf([-1, 1]); o = []
     def ev(t, m):
-        f, tail = c.f_coefs(t, m); f = np.array(f, object); e = float((c.over * mag(f)).sum() + tail) * INFL; return [(x + pm * iv.mpf(e)) / math.factorial(m) for x in BW.dot(f)]
+        f, tail = c.f_coefs(t, m); f = np.array(f, object); e = c.rem(f, tail, t, m); return [(x + pm * iv.mpf(e)) / math.factorial(m) for x in BW.dot(f)]
     for s in range(SH):
         w = 2.0 ** (-s - 1) / NS
         for i in range(NS):
@@ -41,11 +41,11 @@ def gdata(a, yc, rho, D):
             b = fup(iv.mpf(1) / iv.mpf(al) ** n)
             return min(b, fup(tau ** al * lt ** n / math.factorial(n))) if float(lt.a.mid) * al > n + 1e-9 else b
         F_ = [sum(P[j] * sup(i - j) for j in range(len(P)) if i >= j) * INFL for i in range(J + 1)]
-        tot = sum((Ws[i] + float(c.over[i])) * F_[i] for i in range(J + 1)) * INFL + sum(P) * fup(iv.mpf(1) / iv.mpf(al) ** (J - 2)) * 2 * (J + 8)
+        tot = sum(Ws[i] * F_[i] for i in range(J + 1)) * INFL + max(sum(float(c.over[i]) * F_[i] for i in range(J + 1)) * INFL, c.integral_remainder_sup(3)) + sum(P) * fup(iv.mpf(1) / iv.mpf(al) ** (J - 2)) * 2 * (J + 8)
         o.append('%r' % math.nextafter(tot * INFL / 6, math.inf))
     return o
 def cellout(a):
-    path, cd, out = a; d = json.load(open(cd)); D = d['D']; aa = {'E7': 4, 'R3': 6}[d['case']]; o = ['%d' % D, ' '.join('%r %r' % tuple(x) for x in d['Et'])]
+    path, cd, out = a; d = json.load(open(cd)); D = d['D']; aa = d['a']; o = ['%d' % D, ' '.join('%r %r' % tuple(x) for x in d['Et'])]
     for j in range(D + 1):
         for k in range(len(d['blocks'])):
             for r in d['blocks'][k][j]: o.append(' '.join('%r %r' % tuple(x) for x in r))

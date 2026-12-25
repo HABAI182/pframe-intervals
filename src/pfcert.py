@@ -9,6 +9,7 @@ import json, sys, os
 from pfcore import *
 if os.environ.get('PF_CASE') == 'R3': QS = QT      # exact number field of the case
 
+PIV_E6A = {0: [0, 6], 4: [2, 4], 5: [1], 6: [1, 2, 4], 8: [0, 1, 2, 3], 9: [1], 10: [0, 1, 2, 3]}; PIV_E6B = {0: [0, 6], 4: [2, 4], 5: [1], 6: [1, 2, 4]}      # pivot rows, chosen by column-pivoted QR of the moment matrix; never a row of degree 2, 4, 6
 class E7Case:
     name = 'E7'; m, a, K, N = 7, 4, 7, 14; r_type = True      # d = r*dh  (E_a is flat on the weights)
     piv = {0: [0, 4], 4: [2], 5: [1], 6: [1, 2, 3]}
@@ -20,6 +21,13 @@ class R3Case:
     piv = {0: [0, 6], 3: [3], 5: [2], 6: [2]}
     def __init__(s):
         s.IP, s.sz = r3_config(); s.reps = (0, s.sz[0]); i5 = QT(0, Fr(1, 5)); th = QT(Fr(1, 3)); s.skip = [((i5, i5, i5), 1), ((th, th, th), 1)]
+class _E6Case:       # r_type as for E7: both orbits are projective 2-designs, so E_4 is flat on the weights
+    m, a = 6, 4; r_type = True
+    skip = [((Fr(1, 2), Fr(1, 2), Fr(1, 2)), 1), ((Fr(1, 4), Fr(1, 4), Fr(1, 4)), 1)]
+    def __init__(s): QS.d = 6; s.IP, s.sz = e6_config(); s.reps = (0, s.sz[0])
+class E6ACase(_E6Case): name = 'E6A'; K, N = 10, 22; piv = PIV_E6A       # used on [4, 9/2]
+class E6BCase(_E6Case): name = 'E6B'; K, N = 7, 16; piv = PIV_E6B        # used on [9/2, 6]
+CASES = {'E7': E7Case, 'R3': R3Case, 'E6A': E6ACase, 'E6B': E6BCase}
 def _rat(x):
     v = x.rational(); assert v is not None, 'irrational moment'; return v
 class Family:
@@ -81,7 +89,8 @@ class Family:
             out.append([(y * Fr(1, s.C.sz[o]) if exact else y / s.C.sz[o]) for y in tot])
         return out
     def nullcols(s):
-        """numerical choice of independent moment columns (z orbit representative, x in the configuration)"""
+        """numerical choice of independent WEIGHTED moment columns (z orbit representative, x in the configuration), at the design weights; that they span all moment vectors for every weight is proved in exact_checks.null_span.
+        (In block 10 of E6 the pairs (alpha,beta) have rank 5 but the weighted vectors have rank 4 for every weight.)"""
         s.bc = {}; s.cols = {}; s.sig = {}
         for z in s.C.reps:
             seen = {}
@@ -92,7 +101,7 @@ class Family:
         for k in range(s.B.K + 1):
             C = []; lab = []
             for z in s.C.reps:
-                for x in s.sig[z]: al = s.alpha(k, z, x, False); C.append(np.concatenate([mid(np.array(al[0], object)), mid(np.array(al[1], object))])); lab.append((z, x))
+                for x in s.sig[z]: al = s.alpha(k, z, x, False); C.append(mid(np.array(al[0], object)) * float(s.w0[0]) + mid(np.array(al[1], object)) * float(s.w0[1])); lab.append((z, x))
             C = np.array(C); chosen = []; R = C.copy()
             for _ in range(s.B.dim[k]):      # pivoted Gram-Schmidt within each pole class
                 nr = np.linalg.norm(R, axis=1)
@@ -173,7 +182,7 @@ class CellData:
         den = curv + s.Dd * eGe; s.den = den; dh = -(eGw * tm_recip(den)); d = s.Dd * dh; w = [TM.const(np.array(F.w0[0], object)) + d, TM.const(np.array(F.w0[1], object)) - d]
         s.dh, s.w = dh, w; s.Et = pen * dh * dh + P[0][0] * w[0] * w[0] + P[1][1] * w[1] * w[1] + (P[0][1] * w[0] * w[1]).scale(2)
         # H = V_I V_J^-1,  H_low = Dd * Hred
-        s.H, s.LH, s.HLH = {}, {}, {}
+        s.H, s.LH, s.HLH, s.vcert = {}, {}, {}, {}
         for k in range(B.K + 1):
             J, II = F.J[k], F.II[k]
             if not F.cols[k]: assert not J; continue
@@ -181,7 +190,7 @@ class CellData:
             Vt = TM([base] + [np.full(base.shape, zero, object) for _ in range(TM.D)]) + TM([dif] + [np.full(base.shape, zero, object) for _ in range(TM.D)]) * _bc(d, base.shape)
             red = TM([dif] + [np.full(base.shape, zero, object) for _ in range(TM.D)]) * _bc(dh, base.shape); low = {i: F.lowtype[n] for i, n in enumerate(ns) if 0 < n <= C.a + 2}
             assert not any(i in low for i in J)
-            Vinv, nrm = tm_solve(Vt[J, :].T, TM.const(np.array([[int(i == j) for j in range(len(J))] for i in range(len(J))], object))); Vinv = Vinv.T     # V_J^-1
+            Vinv, cert = tm_solve(Vt[J, :].T, TM.const(np.array([[int(i == j) for j in range(len(J))] for i in range(len(J))], object))); s.vcert[k] = cert; Vinv = Vinv.T     # V_J^-1
             HI = []; HR = {}
             for ii, i in enumerate(II):
                 if low.get(i) == 'zero': HI.append(TM.const(np.zeros((1, len(J)), int)))
@@ -219,7 +228,7 @@ class CellData:
         R, b = zip(*[s.row(E) for E in eqs]); return tmstack(R), tmstack(b)
     def solve(s, eqs, th0, Nt):
         """th0: TM vector (nth), Nt: exact matrix (nth x neq) as intervals"""
-        M, b = s.system(eqs); s.M_, s.b_ = M, b; res = b - _mv(M, th0); y, s.nrm = tm_solve(M.rmul(Nt), TM([x[:, None] for x in res.c], res.e[:, None])); y = y[:, 0]; s.ysol = y
+        M, b = s.system(eqs); s.M_, s.b_ = M, b; res = b - _mv(M, th0); y, s.cert = tm_solve(M.rmul(Nt), TM([x[:, None] for x in res.c], res.e[:, None])); s.nrm = s.cert['kappa']; y = y[:, 0]; s.ysol = y
         s.theta = th0 + y.lmul(Nt); return s.theta
     def AII(s, k):
         a, b = s.F.off[k]; n = len(s.F.II[k]); i, j = s.F.iu[k]; t = s.theta[slice(a, b)]; out = []
@@ -231,18 +240,36 @@ class CellData:
         H = s.H[k]; AIJ = -(A @ H) - s.LH[k]; AJJ = H.T @ (A @ H) + s.HLH[k]; n = F.B.dim[k]; perm = np.argsort(II + J); X = tmcat([tmcat([A, AIJ], 1), tmcat([AIJ.T, AJJ], 1)], 0); return X[np.ix_(perm, perm)]
     def lam_lower(s, k, D=None):
         """exact polynomial minorants in z (list over II of ascending Fractions, degree D) of Lam_k on the cell, valid for all 0<q, 0<r:
-        1/q = sum_i (qh-q)^i/qh^(i+1) with nonnegative terms for 0<q<=qh, so every truncation is a lower bound (same for 1/r)"""
-        F = s.F; a = F.C.a; rho = s.cell.rho; qh = 1 + s.cell.yc + rho; rh = 1 - s.cell.yc + rho; D = TM.D if D is None else D
+        1/q = sum_i (qh-q)^i/qh^(i+1), expanded at the RIGHT end qh of the cell: all terms are nonnegative for 0<q<=qh, so every truncation is a lower bound (same for 1/r).
+        The last degree is required to be odd as well (then the bound does not depend on the point of expansion), and 1 - q T(z) = ((1-z) rho/qh)^(D+1) >= 0 is checked as an exact polynomial identity.
+        One-sided: used for block positivity only, never exported to the engine."""
+        F = s.F; a = F.C.a; rho = s.cell.rho; qh = 1 + s.cell.yc + rho; rh = 1 - s.cell.yc + rho; D = TM.D + 1 - TM.D % 2 if D is None else D; assert D % 2 == 1, 'last degree of the truncated geometric series must be odd'
         def trunc(h, sg):     # h - (.) = rho (1 - sg z)
             out = [Fr(0)] * (D + 1); P = [Fr(1)]
             for i in range(D + 1):
                 for l, c in enumerate(P): out[l] += c / h ** (i + 1)
                 P = pmul(P, [rho, -sg * rho])
+            lhs = pmul(out, [h - rho, sg * rho]); lhs = [-x for x in lhs]; lhs[0] += 1; assert lhs == [c / h ** (D + 1) for c in P] and h > 0      # 1 - (.) T = (h-(.))^(D+1)/h^(D+1), even power
             return out
         iq, ir = trunc(qh, 1), trunc(rh, -1); out = []
         for i in F.II[k]:
             n = F.B.ns[k][i]; out.append([(F.ca[n] / 2 * x + F.cb[n] / 2 * y) * F.B.gam[n, k] / 3 for x, y in zip(iq, ir)] if 0 < n <= a + 2 else [Fr(0)] * (D + 1))
         return out
+def schur_end(s, k, shift=None):
+    """exact positivity test at a singular end, no truncated series.  With v = q (cell starting at p=a) or v = r (cell ending at p=a+2) the reduced block is
+        X(p) = R(p) + diag(c)/v,   c_i > 0 on the low degrees L, c_i = 0 on the rest H,   R smooth up to the end.
+    For v>0:  X > 0  <=>  P = v R_LL + diag(c_L) > 0  and  S = R_HH - v R_HL P^-1 R_LH > 0.  P and S are Taylor models on the CLOSED cell.  shift: the same test for X - shift*Id.  Returns (P, S, H, L); L may be empty"""
+    F = s.F; a = F.C.a; y0, rho = s.cell.yc, s.cell.rho; left = y0 - rho == -1; assert left or y0 + rho == 1; v, w = (s.cell.q, s.cell.r) if left else (s.cell.r, s.cell.q); cs, cr = (F.ca, F.cb) if left else (F.cb, F.ca); iw = tm_recip(w)
+    R = s.AII(k); n = R.shape[0]; ns = [F.B.ns[k][i] for i in F.II[k]]; sg = [cs[m] / 6 * F.B.gam[m, k] if 0 < m <= a + 2 else Fr(0) for m in ns]; rg = [cr[m] / 6 * F.B.gam[m, k] if 0 < m <= a + 2 else Fr(0) for m in ns]; assert all(x >= 0 for x in sg + rg)
+    add = TM([np.full((n, n), iv.mpf(0), object) for _ in range(TM.D + 1)])
+    for i in range(n):
+        t = iw.scale(rg[i])
+        for l in range(TM.D + 1): add.c[l][i, i] = t.c[l][()]
+        add.e[i, i] = float(t.e)
+        if shift is not None: add.c[0][i, i] = add.c[0][i, i] - iv.mpf(shift)
+    R = R + add; L = [i for i in range(n) if sg[i] > 0]; H = [i for i in range(n) if sg[i] == 0]
+    if not L: return None, R, H, L
+    P = R[np.ix_(L, L)] * _bc(v, (len(L),) * 2) + TM.const(np.array([[sg[i] if i == j else Fr(0) for j in L] for i in L], object)); RLH = R[np.ix_(L, H)]; Y, _ = tm_solve(P, RLH); return P, R[np.ix_(H, H)] - (RLH.T @ Y) * _bc(v, (len(H),) * 2), H, L
 def _bc(x, sh):   # broadcast scalar TM
     return TM([np.full(sh, y[()], object) for y in x.c], np.full(sh, float(x.e)))
 def _tr(X):
@@ -256,3 +283,4 @@ def _Scache(F, k, T, sig, d, iT, di):
     if key not in F._S: F._S[key] = F.B.S(k, iT, sig, di)
     return F._S[key]
 Family.Scache = _Scache
+CellData.schur_end = schur_end
