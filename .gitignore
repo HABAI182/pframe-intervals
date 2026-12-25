@@ -18,3 +18,11 @@ workspace/metrics.jsonl
 scratch/
 source_chanR/
 
+
+prompts/
+scripts/quota_claude.py
+workspace/duet_*/
+workspace/interval_cert_report.md
+src/report_template.md
+src/make_report.py
+
